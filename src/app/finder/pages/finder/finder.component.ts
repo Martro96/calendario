@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 import { DispoFilter, DispoItem } from '../../../models/dispo';
 import { DispoService } from '../../../services/dispo.service';
 import { DispoFormComponent } from '../../components/dispo-form/dispo-form.component';
+import { DispoResultsComponent } from "../../components/dispo-results/dispo-results.component";
 
 interface DispoState {
   filters: DispoFilter | null;
@@ -13,14 +14,13 @@ interface DispoState {
 @Component({
   selector: 'app-finder',
   standalone: true,
-  imports: [DispoFormComponent ],
+  imports: [DispoFormComponent, DispoResultsComponent],
   templateUrl: './finder.component.html',
   styleUrl: './finder.component.css',
 })
 
 export class FinderComponent {
 
-  // @Input() dispo[] : []; para el hijo dispo-results
   state: DispoState = {
     filters: null,
     results: [],
