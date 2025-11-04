@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "nombre": "Laura Pérez",
+    "tipo": "profesor",
+    "dia": "Lunes",
+    "inicio": "08:00",
+    "fin": "09:00",
+    "estado": "disponible",
+    "aula": "A1"
+  },
+  {
+    "id": 2,
+    "nombre": "Carlos Ruiz",
+    "tipo": "profesor",
+    "dia": "Lunes",
+    "inicio": "09:00",
+    "fin": "10:00",
+    "estado": "ocupado",
+    "aula": "A2"
+  },
+  {
+    "id": 3,
+    "nombre": "María López",
+    "tipo": "profesor",
+    "dia": "Martes",
+    "inicio": "10:00",
+    "fin": "11:00",
+    "estado": "disponible",
+    "aula": "A3"
+  },
+  {
+    "id": 4,
+    "nombre": "Aula 101",
+    "tipo": "aula",
+    "dia": "Lunes",
+    "inicio": "08:00",
+    "fin": "09:00",
+    "estado": "ocupado"
+  },
+  {
+    "id": 5,
+    "nombre": "Aula 102",
+    "tipo": "aula",
+    "dia": "Lunes",
+    "inicio": "09:00",
+    "fin": "10:00",
+    "estado": "disponible"
+  },
+  {
+    "id": 6,
+    "nombre": "Aula 103",
+    "tipo": "aula",
+    "dia": "Martes",
+    "inicio": "10:00",
+    "fin": "11:00",
+    "estado": "disponible"
+  },
+  {
+    "id": 7,
+    "nombre": "Pedro Sánchez",
+    "tipo": "profesor",
+    "dia": "Miércoles",
+    "inicio": "08:00",
+    "fin": "09:00",
+    "estado": "disponible",
+    "aula": "B1"
+  },
+  {
+    "id": 8,
+    "nombre": "Aula 104",
+    "tipo": "aula",
+    "dia": "Miércoles",
+    "inicio": "08:00",
+    "fin": "09:00",
+    "estado": "ocupado"
+  }
+]

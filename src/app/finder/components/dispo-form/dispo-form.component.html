@@ -1,0 +1,32 @@
+<form [formGroup]="form" (ngSubmit)="buscarDispo()">
+  <div>
+    <label for="dia">dia:</label>
+    <select id="dia" formControlName="dia">
+      <option value="lunes">lunes</option>
+      <option value="martes">martes</option>
+      <option value="miercoles">miercoles</option>
+      <option value="jueves">jueves</option>
+      <option value="viernes">viernes</option>
+    </select>
+  </div>
+  <div>
+    <label for="inicio">inicio:</label>
+    <input type="time" formControlName="inicio" id="inicio" />
+  </div>
+
+  <div>
+    <label for="fin">fin:</label>
+    <input type="time" formControlName="fin" id="fin" />
+  </div>
+  <div>
+    <label for="tipo">tipo:</label>
+    <select formControlName="tipo" id="tipo">
+      <option value="profesor">Profesor</option>
+      <option value="aula">Aula</option>
+    </select>
+  </div>
+  <button type="submit" [disabled]="form.invalid">Buscar disponibilidad</button>
+  <p *ngIf="form.invalid && form.touched" class="error">
+    Completa todos los campos antes de buscar.
+  </p>
+</form>
