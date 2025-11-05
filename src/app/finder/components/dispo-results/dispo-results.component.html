@@ -1,5 +1,24 @@
-<ul>
+<!-- <ul>
     <li *ngFor="let resultado of resultados">
         {{resultado.nombre}} - {{resultado.dia}}- {{resultado.inicio}}- {{resultado.fin}}- {{resultado.estado}}
     </li>
+</ul> -->
+
+<ul class="results">
+  <li class="card" *ngFor="let r of resultados; trackBy: trackById">
+    <div class="card__header">
+      <span class="card__title">{{ r.nombre }}</span>
+      <span class="badge"
+            [class.badge--ok]="r.estado==='disponible'"
+            [class.badge--ko]="r.estado==='ocupado'">
+        {{ r.estado }}
+      </span>
+    </div>
+
+    <div class="card__meta">
+      <span>{{ r.dia }}</span>
+      <span>{{ r.inicio }}–{{ r.fin }}</span>
+      <span *ngIf="r.aula">Aula: {{ r.aula }}</span>
+    </div>
+  </li>
 </ul>

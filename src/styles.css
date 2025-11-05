@@ -1,1 +1,208 @@
 /* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   🎯 FORM + RESULTS · CSS ÚNICO (bonito, sencillo y con CHULETA en comentarios)
+   Cómo usar:
+   - Copia este archivo como `finder.styles.css` (o en el CSS del componente).
+   - Ajusta las VARIABLES de la sección 1 para cambiar look & feel en segundos.
+   ========================================================================== */
+
+/* ===== 1) VARIABLES RÁPIDAS: toca estos valores para personalizar ===== */
+:root{
+  --maxw: 640px;        /* ancho máx del formulario/contenido */
+  --gap: 14px;          /* separación vertical entre filas */
+  --pad: 12px;          /* padding de inputs/botón (↑ = más alto) */
+  --radius: 12px;       /* redondeo de bordes */
+  --bd: #e6eaf0;        /* color de borde inputs/cards */
+  --bg: #ffffff;        /* fondo tarjetas/inputs */
+  --txt: #1a1f2b;       /* color de texto principal */
+  --muted:#667085;      /* texto secundario */
+  --primary:#205CB4;    /* color marca (botón/foco) */
+  --ok:#1b5e20;         /* verde estado OK */
+  --ko:#b71c1c;         /* rojo estado error */
+}
+
+/* ===== 2) CONTENEDOR PADRE (Finder) =====
+   CHULETA:
+   - Centrar y limitar ancho → cambia --maxw o añade padding aquí si quieres más aire.
+   - Para pantallas grandes, puedes convertir la fila en dos columnas (ver media query abajo).
+*/
+.finder{
+  display: grid;
+  gap: var(--gap);
+  max-width: var(--maxw);
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: var(--txt);
+  font-family: system-ui, "Be Vietnam Pro", Segoe UI, Roboto, sans-serif;
+}
+.finder__row{ display: grid; gap: var(--gap); }
+
+/* ===== 3) ESTADOS GLOBALES: loading / error / vacío =====
+   CHULETA:
+   - Cambia colores si tu marca lo necesita.
+   - Añade iconos/emojis para más claridad.
+*/
+.loading{ color: #1c73ad; font-weight: 600; }
+.error{
+  color: var(--ko);
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  padding: .6rem .8rem;
+  border-radius: var(--radius);
+}
+.empty{ color: var(--muted); font-style: italic; }
+
+/* ===== 4) FORMULARIO (Hijo: dispo-form) =====
+   CHULETA:
+   - 1 columna por defecto (móvil). 
+   - Si quieres 2 columnas, activa el media query de abajo.
+   - Para labels a la izquierda: usa la clase .inline-row en cada <div> (ver más abajo).
+*/
+form{
+  display: grid;
+  grid-template-columns: 1fr;   /* 👉 1 COLUMNA. Cambia a repeat(2,1fr) si quieres 2 columnas SIEMPRE */
+  gap: var(--gap);
+  background: transparent;
+  border: 0;
+  margin: 0 auto;
+}
+form > div{ display: grid; gap: 6px; }  /* label arriba, control debajo */
+
+label{
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+input[type="time"],
+select{
+  padding: var(--pad);
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--txt);
+  outline: none;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .05s ease;
+}
+input:focus, select:focus{
+  border-color: var(--primary);
+  /* Aumenta el 22% para un foco más intenso */
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* Botón principal */
+button[type="submit"]{
+  padding: calc(var(--pad) + 2px) var(--pad);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter .15s ease, transform .05s ease;
+}
+button[type="submit"]:hover{ filter: brightness(1.05); }
+button[type="submit"]:active{ transform: translateY(1px); }
+button[disabled]{ opacity: .6; cursor: not-allowed; }
+
+.error-msg{ color: var(--ko); font-size: .9rem; }
+
+/* ===== 4.1) OPCIÓN: LABEL A LA IZQUIERDA (estilo profesional)
+   CHULETA:
+   - Añade class="inline-row" a cada <div> que contenga un campo para activar este layout en ≥768px.
+   - Cambia 140px para “labels más anchos”.
+*/
+@media (min-width: 768px){
+  .inline-row{
+    display: grid;
+    grid-template-columns: 140px 1fr;  /* 👉 más ancho de label aquí */
+    align-items: center;
+    gap: 10px;
+  }
+  .inline-row label{
+    text-align: right;
+    padding-right: 6px;
+  }
+}
+
+/* ===== 4.2) 2 COLUMNAS AUTOMÁTICAS EN TABLET/ESCRITORIO =====
+   CHULETA:
+   - Si quieres que el formulario pase a 2 columnas cuando haya espacio, activa esto.
+   - El botón ocupa ambas columnas para que quede limpio.
+*/
+@media (min-width: 768px){
+  form{ grid-template-columns: 1fr 1fr; }      /* 👉 2 columnas RESPONSIVE */
+  button[type="submit"]{
+    grid-column: 1 / -1;                      /* botón ancho completo */
+    justify-self: start;                      /* o center / end */
+  }
+}
+
+/* ===== 5) RESULTADOS (Hijo: dispo-results) =====
+   CHULETA:
+   - Tarjetas limpias con badge de estado (verde/rojo).
+   - Para tabla compacta, cambia .results a display: table; y maqueta cabecera/filas.
+*/
+.results{
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.card{
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: .85rem 1rem;
+  display: grid;
+  gap: .45rem;
+}
+.card__header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card__title{ font-weight: 700; }
+.card__meta{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* Badges por estado */
+.badge{
+  font-size: .85rem;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-transform: capitalize;
+}
+.badge--ok{ background:#e6f7ec; color:var(--ok); border-color:#a5d6a7; }
+.badge--ko{ background:#ffebee; color:var(--ko); border-color:#ef9a9a; }
+
+/* ===== 6) MICRO-ANIMACIONES SUAVES =====
+   CHULETA:
+   - Añaden sensación de “app viva” sin distracciones.
+*/
+.finder p, .card{ transition: opacity .25s ease, transform .05s ease; }
+.card:hover{ transform: translateY(-1px); }
+
+/* ===== 7) ACCESIBILIDAD Y PULIDO =====
+   CHULETA:
+   - Asegura <label for="..."> e ids en inputs/selects.
+   - Evita color como única señal: el badge tiene color + texto.
+*/
+:focus-visible{
+  outline: 3px solid color-mix(in srgb, var(--primary) 40%, transparent);
+  outline-offset: 2px;
+}
+
+/* ===== 8) “TUNING” RÁPIDO (copiar/pegar):
+   - MÁS ANCHO del form → sube --maxw (p.ej. 760px)
+   - MÁS ALTO inputs/botón → sube --pad (p.ej. 16px)
+   - MÁS REDONDEO → sube --radius (p.ej. 16px)
+   - FORM en 1 columna siempre → quita el media query 4.2
+   - FORM en 2 columnas siempre → en form usa grid-template-columns: repeat(2,1fr)
+   - LABELS más anchos (layout en línea) → usa .inline-row y cambia 140px
+*/

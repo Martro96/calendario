@@ -1,0 +1,27 @@
+.results {
+  display: grid;
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  border: 1px solid #e9eef5;
+  background: #fff;
+  border-radius: 12px;
+  padding: .75rem .9rem;
+  display: grid;
+  gap: .4rem;
+}
+.card__header { display:flex; align-items:center; justify-content:space-between; }
+.card__title  { font-weight: 700; }
+.card__meta   { display:flex; gap: .75rem; color:#555; flex-wrap: wrap; }
+
+.badge {
+  font-size: .85rem;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-transform: capitalize;
+}
+.badge--ok { background:#e6f7ec; color:#1b5e20; border-color:#a5d6a7; }
+.badge--ko { background:#ffebee; color:#b71c1c; border-color:#ef9a9a; }

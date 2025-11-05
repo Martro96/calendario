@@ -1,3 +1,19 @@
-<app-dispo-form (submitFilter)="onSubmitFilter($event)"> </app-dispo-form>
+<!-- <app-dispo-form (submitFilter)="onSubmitFilter($event)"> </app-dispo-form>
 
-<app-dispo-results [resultados]="state.results"></app-dispo-results>
+<app-dispo-results [resultados]="state.results"></app-dispo-results> -->
+
+<section class="finder">
+  <div class="finder__row">
+    <app-dispo-form (submitFilter)="onSubmitFilter($event)"></app-dispo-form>
+  </div>
+
+  @if (state.loading) {
+    <p class="loading">⏳ Cargando disponibilidades…</p>
+  } @else if (state.error) {
+    <p class="error">❌ {{ state.error }}</p>
+  } @else if (state.results.length > 0) {
+    <app-dispo-results [resultados]="state.results"></app-dispo-results>
+  } @else {
+    <p class="empty">⚠️ No hay resultados para los filtros.</p>
+  }
+</section>

@@ -1,11 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { DispoItem } from '../../../models/dispo';
-import { NgForOf } from "../../../../../node_modules/@angular/common/index";
-
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-dispo-results',
   standalone: true,
-  imports: [NgForOf],
+  imports: [CommonModule ],
   templateUrl: './dispo-results.component.html',
   styleUrl: './dispo-results.component.css',
 })
