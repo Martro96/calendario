@@ -1,0 +1,17 @@
+<h2>Profesores</h2>
+
+@if (loading) {
+  <p class="loading">Cargando…</p>
+} @else if (error) {
+  <p class="error">{{ error }}</p>
+} @else if (items.length > 0) {
+  <ul class="list">
+    <li class="card" *ngFor="let p of items; trackBy: trackById">
+      <strong>{{ p.nombre }}</strong>
+      <span>{{ p.departamento }}</span>
+      <span>{{ p.email }}</span>
+    </li>
+  </ul>
+} @else {
+  <p class="empty">No hay profesores.</p>
+}

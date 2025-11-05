@@ -1,0 +1,35 @@
+<section class="formulario">
+  <form [formGroup]="form" (ngSubmit)="subirProfesor()">
+    <div class="formulario-campos">
+      <div class="inline-row">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" formControlName="nombre" />
+      </div>
+
+      <div class="inline-row">
+        <label for="inicio">inicio</label>
+        <input id="inicio" formControlName="inicio" />
+      </div>
+
+      <div class="inline-row">
+        <label for="fin">fin</label>
+        <input id="fin" formControlName="fin" />
+      </div>
+
+      <div class="inline-row">
+        <label for="estado">estado</label>
+        <input id="estado" formControlName="estado" />
+      </div>
+
+      <div class="inline-row">
+        <label for="asignatura">asignatura</label>
+        <input id="asignatura" formControlName="asignatura" />
+      </div>
+      
+    </div>
+    <button type="submit" [disabled]="form.invalid">Añadir profesor</button>
+    <p *ngIf="form.invalid && form.touched" class="error">
+      Completa todos los campos antes de subir el profesor.
+    </p>
+  </form>
+</section>
